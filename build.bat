@@ -5,8 +5,9 @@ REM        build.bat /nopause
 cd /d "%~dp0"
 set "DEST=%LOCALAPPDATA%\Programs\DeviceHub"
 
-python -m unittest discover tests || goto :err
+REM Install the libraries first: the tests import them, so on a fresh PC they'd fail otherwise.
 python -m pip install --user -r requirements.txt pyinstaller==6.22.3 || goto :err
+python -m unittest discover tests || goto :err
 python -m PyInstaller --noconfirm --clean --onedir --noconsole --name DeviceHub ^
     --icon assets\devicehub.ico --hidden-import pystray._win32 device_hub.py || goto :err
 
